@@ -1,0 +1,944 @@
+
+/* =========================================
+   ORDER 001 — A DELICATE FRIENDSHIP LETTER
+   DESIGN: WARM BROWN SCRAPBOOK
+========================================= */
+
+:root {
+    --dark: #24170f;
+    --coffee: #39251a;
+    --brown: #62452f;
+    --medium: #896b4e;
+    --tan: #b69a78;
+    --cream: #eadcc5;
+    --paper: #f2e8d6;
+    --light: #fff8eb;
+    --muted: #c7b49a;
+    --gold: #bd9664;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: var(--light);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            #61452f 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            #4c3020 0%,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #24170f,
+            #382519,
+            #1d120c
+        );
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+
+    opacity: .12;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   OPENING
+========================================= */
+
+#opening {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+#opening::before,
+#opening::after {
+    content: "✿";
+    position: absolute;
+    color: rgba(218, 187, 145, .15);
+    font-size: 180px;
+    pointer-events: none;
+}
+
+#opening::before {
+    top: 5%;
+    left: -50px;
+    transform: rotate(-25deg);
+}
+
+#opening::after {
+    bottom: 3%;
+    right: -40px;
+    transform: rotate(25deg);
+}
+
+.opening-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    animation: fadeUp 1.2s ease;
+}
+
+.envelope {
+    font-size: 75px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,.3));
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+.order-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--tan);
+    margin-bottom: 18px;
+}
+
+#opening h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+#opening p:not(.order-label) {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.opening-line {
+    width: 70px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.handwriting {
+    font-family: 'Caveat', cursive;
+    color: var(--cream);
+}
+
+.opening-content .handwriting {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 35px;
+}
+
+#openBtn {
+    border: 1px solid var(--gold);
+    padding: 15px 38px;
+    border-radius: 3px;
+    background: var(--cream);
+    color: var(--coffee);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .4s ease;
+}
+
+#openBtn:hover {
+    background: var(--gold);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+#mainContent {
+    display: none;
+    animation: fadeUp 1s ease;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 22px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "✳";
+    position: absolute;
+    top: 12%;
+    left: 8%;
+    font-size: 55px;
+    color: rgba(218,187,145,.25);
+}
+
+.hero::after {
+    content: "✿";
+    position: absolute;
+    bottom: 12%;
+    right: 8%;
+    font-size: 65px;
+    color: rgba(218,187,145,.2);
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--tan);
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 400;
+    line-height: .98;
+    color: var(--cream);
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 400;
+    color: var(--tan);
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    max-width: 430px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 35px;
+}
+
+.hero-decoration {
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 35px;
+}
+
+#memoryBtn {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--cream);
+    padding: 15px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+#memoryBtn:hover {
+    background: var(--cream);
+    color: var(--coffee);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--tan);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 550px;
+    margin: 0 auto 65px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 3.5rem);
+    color: var(--cream);
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* =========================================
+   PHOTO SCRAPBOOK
+========================================= */
+
+.memories {
+    padding: 110px 7%;
+    background: rgba(15, 9, 5, .18);
+}
+
+.photo-grid {
+    max-width: 1050px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 210px;
+    gap: 23px;
+}
+
+.photo-item {
+    position: relative;
+    padding: 9px 9px 35px;
+    background: var(--paper);
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.28);
+
+    overflow: hidden;
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+
+    transform: rotate(var(--rotation, 0deg));
+}
+
+.photo-item:nth-child(4n+1) {
+    --rotation: -2deg;
+}
+
+.photo-item:nth-child(4n+2) {
+    --rotation: 2deg;
+}
+
+.photo-item:nth-child(4n+3) {
+    --rotation: -1deg;
+}
+
+.photo-item:nth-child(4n) {
+    --rotation: 1.5deg;
+}
+
+.photo-item:hover {
+    transform: rotate(0deg) translateY(-10px) scale(1.04);
+    z-index: 5;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.4);
+}
+
+.photo-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(10%) contrast(.96);
+    transition: .5s ease;
+}
+
+.photo-item:hover img {
+    filter: sepia(0%) contrast(1);
+}
+
+.photo-item span {
+    position: absolute;
+    bottom: 10px;
+    left: 5px;
+    right: 5px;
+
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    color: var(--coffee);
+    font-size: 17px;
+}
+
+.photo-large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.photo-tall {
+    grid-row: span 2;
+}
+
+.photo-small {
+    grid-column: span 1;
+}
+
+.gallery-ending {
+    text-align: center;
+    margin-top: 65px;
+    font-size: 28px;
+}
+
+/* =========================================
+   LETTER SECTION
+========================================= */
+
+.letter {
+    padding: 110px 20px;
+}
+
+.letter-box {
+    position: relative;
+    max-width: 760px;
+    margin: auto;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4ead9,
+            #e7d7bd
+        );
+
+    color: #4b3424;
+    padding: clamp(30px, 7vw, 65px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3);
+
+    line-height: 2.15;
+}
+
+.letter-box::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(110,76,46,.25);
+    pointer-events: none;
+}
+
+.letter-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 35px;
+
+    border-bottom: 1px solid rgba(110,76,46,.25);
+
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #94734f;
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 27px);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #523925;
+}
+
+.letter-box p {
+    font-size: 12px;
+    margin-bottom: 22px;
+    text-align: justify;
+    color: #5a4431;
+}
+
+.flower-divider {
+    text-align: center;
+    color: #a17a4f;
+    margin: 35px 0;
+    letter-spacing: 5px;
+}
+
+.letter-highlight {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(19px, 4vw, 25px);
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: #725137;
+    margin-bottom: 25px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 45px;
+}
+
+.signature span {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #896b4e;
+}
+
+.signature h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 35px;
+    font-weight: 600;
+    color: #523925;
+}
+
+/* =========================================
+   FRIENDS
+========================================= */
+
+.friends {
+    padding: 110px 20px;
+    background: rgba(15, 9, 5, .2);
+}
+
+.friends-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 30px;
+
+    border: 1px solid rgba(190,150,100,.35);
+    background: rgba(255,248,235,.045);
+
+    text-align: center;
+}
+
+.friends-label {
+    color: var(--tan);
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.friends-list p {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    line-height: 1.8;
+}
+
+.friends-footer {
+    margin-top: 40px;
+    font-size: 23px;
+    color: var(--tan);
+}
+
+/* =========================================
+   ENDING
+========================================= */
+
+.ending-section {
+    min-height: 90vh;
+    padding: 110px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.ending-decoration {
+    font-size: 55px;
+    color: var(--gold);
+    margin-bottom: 30px;
+    animation: slowRotate 12s linear infinite;
+}
+
+.ending-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: 1.15;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 30px;
+}
+
+.ending-text {
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
+    margin-bottom: 35px;
+}
+
+.ending-section .handwriting {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.ending-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 25px;
+}
+
+.ending-small {
+    color: var(--tan);
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+#musicBtn {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--cream);
+    padding: 13px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+#musicBtn:hover {
+    background: var(--cream);
+    color: var(--coffee);
+}
+
+/* =========================================
+   FLOATING DECORATIONS
+========================================= */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(218,187,145,.25);
+    animation: float 12s linear infinite;
+}
+
+.falling {
+    position: fixed;
+    top: -50px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes slowRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 95svh;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .memories {
+        padding: 85px 18px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 165px;
+        gap: 15px;
+    }
+
+    .photo-large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .photo-tall {
+        grid-row: span 2;
+    }
+
+    .photo-small {
+        grid-column: span 1;
+    }
+
+    .photo-item {
+        padding: 7px 7px 29px;
+    }
+
+    .photo-item span {
+        font-size: 14px;
+        bottom: 7px;
+    }
+
+    .letter {
+        padding: 85px 17px;
+    }
+
+    .letter-box {
+        padding: 35px 25px;
+    }
+
+    .letter-box::before {
+        inset: 8px;
+    }
+
+    .letter-box p {
+        font-size: 11px;
+        line-height: 2.1;
+    }
+
+    .friends {
+        padding: 85px 18px;
+    }
+
+    .friends-card {
+        padding: 35px 15px;
+    }
+
+    .ending-section {
+        min-height: 80svh;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .photo-grid {
+        grid-auto-rows: 140px;
+        gap: 12px;
+    }
+
+    .photo-item span {
+        font-size: 12px;
+    }
+
+    .letter-box {
+        padding: 30px 20px;
+    }
+
+    .letter-box p {
+        font-size: 10px;
+    }
+
+    .hero-bottom {
+        left: 5%;
+        right: 5%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   PHOTO LIGHTBOX
+========================================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    background: rgba(20, 12, 7, .95);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .4s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 75vh;
+    object-fit: contain;
+
+    padding: 8px;
+    background: #f2e8d6;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+
+    transform: scale(.85);
+    transition: .4s ease;
+}
+
+.lightbox.active img {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+
+    font-size: 40px;
+    color: #f2e8d6;
+
+    cursor: pointer;
+}
+
+.lightbox-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    color: #e8d3b3;
+    margin-top: 20px;
+}
